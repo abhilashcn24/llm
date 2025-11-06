@@ -2,18 +2,21 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
+
 import authRoutes from "./routes/authRoutes.js";
 import moodRoutes from "./routes/moodRoutes.js";
+import connectRoutes from "./routes/connectRoutes.js";
 
 dotenv.config();
 const app = express();
 
-app.use(cors({ origin: "http://localhost:8080" }));
+app.use(cors({ origin: "http://localhost:8080" })); // adjust if frontend runs elsewhere
 app.use(express.json());
 
-// ✅ route paths must match what frontend calls
+// ✅ API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/moods", moodRoutes);
+app.use("/api/connect", connectRoutes);
 
 mongoose
   .connect(process.env.MONGO_URI)
