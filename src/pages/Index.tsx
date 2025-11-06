@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Heart, Music, Palette, Smile, Users, Wind } from "lucide-react";
+import { Heart, Music, Palette, Smile, Users, Wind, Bot } from "lucide-react"; // ✅ added Bot icon
 
 const Index = () => {
   const features = [
@@ -41,6 +41,13 @@ const Index = () => {
       link: "/connect",
       color: "text-secondary",
     },
+    {
+      icon: Bot, // ✅ Chatbot icon
+      title: "AI Chat Assistant",
+      description: "Talk to Serenity’s AI assistant for guidance, motivation, or calming conversations.",
+      link: "/chatbot",
+      color: "text-accent",
+    },
   ];
 
   return (
@@ -48,6 +55,7 @@ const Index = () => {
       <Navigation />
       
       <main className="container mx-auto px-4 pt-24 pb-16">
+        {/* Hero Section */}
         <section className="text-center mb-16 animate-fade-in">
           <div className="inline-flex items-center justify-center w-20 h-20 mb-6 rounded-full bg-primary/10">
             <Heart className="w-10 h-10 text-primary" fill="currentColor" />
@@ -73,6 +81,7 @@ const Index = () => {
           </div>
         </section>
 
+        {/* Feature Cards */}
         <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {features.map((feature, index) => {
             const Icon = feature.icon;
@@ -80,7 +89,9 @@ const Index = () => {
               <Link key={index} to={feature.link}>
                 <Card className="h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1 border-2 hover:border-primary/50">
                   <CardHeader>
-                    <div className={`w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mb-4 ${feature.color}`}>
+                    <div
+                      className={`w-12 h-12 rounded-lg bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mb-4 ${feature.color}`}
+                    >
                       <Icon className="w-6 h-6" />
                     </div>
                     <CardTitle className="text-xl">{feature.title}</CardTitle>

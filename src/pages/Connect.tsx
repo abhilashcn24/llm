@@ -4,25 +4,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Heart, Mail, MessageCircle, UserPlus } from "lucide-react";
 import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner"; // ✅ Use Sonner instead of useToast
 
 const Connect = () => {
   const [email, setEmail] = useState("");
-  const { toast } = useToast();
 
   const handleInvite = () => {
-    if (!email) {
-      toast({
-        title: "Please enter an email",
-        variant: "destructive",
-      });
+    if (!email.trim()) {
+      toast.error("Please enter a valid email address");
       return;
     }
 
-    toast({
-      title: "Invitation sent!",
-      description: `We've sent an invitation to ${email}`,
-    });
+    toast.success(`Invitation sent to ${email}`);
     setEmail("");
   };
 
@@ -37,6 +30,7 @@ const Connect = () => {
             <p className="text-muted-foreground">Share your wellness journey and support each other</p>
           </div>
 
+          {/* Invite Section */}
           <Card className="mb-8">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -63,6 +57,7 @@ const Connect = () => {
             </CardContent>
           </Card>
 
+          {/* Connection Features */}
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <Card>
               <CardHeader>
@@ -74,7 +69,7 @@ const Connect = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Send and receive daily check-ins to stay connected with your support circle
+                  Send and receive daily check-ins to stay connected with your support circle.
                 </p>
                 <Button variant="outline" className="w-full">
                   View Check-ins
@@ -92,7 +87,7 @@ const Connect = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Connect with others on similar wellness journeys in a safe, supportive space
+                  Connect with others on similar wellness journeys in a safe, supportive space.
                 </p>
                 <Button variant="outline" className="w-full">
                   Explore Groups
@@ -101,6 +96,7 @@ const Connect = () => {
             </Card>
           </div>
 
+          {/* Connections List */}
           <Card>
             <CardHeader>
               <CardTitle>Your Connections</CardTitle>
@@ -108,7 +104,7 @@ const Connect = () => {
             </CardHeader>
             <CardContent>
               <p className="text-center text-muted-foreground py-8">
-                Invite people to start building your support circle
+                Invite people to start building your support circle.
               </p>
             </CardContent>
           </Card>
