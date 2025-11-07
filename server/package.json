@@ -5,15 +5,25 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "agent:dev": "npx agents dev server/agent.js",
+    "agent:start": "npx agents start server/agent.js"
   },
   "dependencies": {
+    "@livekit/agents": "^1.0.16",
+    "@livekit/agents-plugin-silero": "^1.0.16",
+    "@livekit/components-react": "^2.9.15",
+    "@livekit/components-styles": "^1.1.6",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.0",
+    "dotenv": "^16.6.1",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^7.8.7"
+    "livekit-client": "^2.15.14",
+    "livekit-server-sdk": "^2.14.0",
+    "mongoose": "^7.8.7",
+    "openai": "^6.8.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"

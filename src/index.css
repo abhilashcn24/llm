@@ -47,10 +47,6 @@ All colors MUST be HSL.
     --sidebar-border: 180 30% 88%;
     --sidebar-ring: 180 60% 50%;
   }
-/* Smooth background and color transitions */
-.transition-bg {
-  transition: background-color 0.5s ease, background-image 0.8s ease;
-}
 
   .dark {
     --background: 220 30% 12%;
